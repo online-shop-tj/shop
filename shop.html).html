@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Одежда из Узбекистана — Душанбе</title>
+<style>
+:root{
+  --bg:#f6f4ef; --ink:#23282c; --muted:#6b7075;
+  --teal:#0e6b5b; --teal-d:#0a5044; --terra:#d9663f; --terra-d:#b84f2d;
+  --card:#ffffff; --line:#e4e0d8; --soft:#eef3f1;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"PT Sans", Arial, sans-serif; background:var(--bg); color:var(--ink); font-size:16px; line-height:1.55}
+img,svg{display:block}
+a{color:var(--teal)}
+.wrap{max-width:960px; margin:0 auto; padding:0 16px}
+header{position:sticky; top:0; z-index:10; background:var(--teal); color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top{display:flex; align-items:center; gap:14px; padding:12px 0}
+.logo{display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; letter-spacing:.3px}
+.logo svg{width:30px; height:30px}
+nav{margin-left:auto; display:flex; gap:4px}
+nav a{color:#e9f3f0; text-decoration:none; font-size:15px; padding:8px 10px; border-radius:8px}
+nav a:hover, nav a:focus-visible{background:rgba(255,255,255,.14); outline:2px solid #fff; outline-offset:-2px}
+@media(max-width:560px){ nav a{padding:8px 6px; font-size:13px} .logo span{font-size:16px} }
+
+.hero{background:linear-gradient(180deg, #0e6b5b 0%, #0a5044 100%); color:#fff; padding:36px 0 30px}
+.hero h1{font-size:clamp(24px, 4.5vw, 38px); line-height:1.2; max-width:640px}
+.hero p{margin-top:10px; max-width:560px; color:#d7e8e3}
+.hero .marks{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+.hero .marks b{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); padding:6px 12px; border-radius:999px; font-weight:600; font-size:14px}
+
+section{padding:34px 0}
+h2{font-size:24px; margin-bottom:6px}
+.sub{color:var(--muted); margin-bottom:18px}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px}
+.pcard{background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; cursor:pointer; text-align:left; padding:0; font:inherit; transition:transform .18s ease, box-shadow .18s ease; width:100%}
+.pcard:hover, .pcard:focus-visible{transform:translateY(-3px); box-shadow:0 8px 20px rgba(35,40,44,.12); outline:2px solid var(--teal); outline-offset:2px}
+.pcard .ph{aspect-ratio:4/3; display:flex; align-items:center; justify-content:center}
+.pcard .ph svg{width:76px; height:76px}
+.pcard .body{padding:12px 14px 14px}
+.pcard .nm{font-weight:700}
+.pcard .pr{color:var(--terra-d); font-weight:700; margin-top:2px}
+.pcard .sz{color:var(--muted); font-size:13px; margin-top:4px}
+.pcard .buy{margin-top:10px; display:inline-block; background:var(--soft); color:var(--teal-d); font-weight:700; font-size:14px; padding:7px 12px; border-radius:8px}
+
+.reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none; transition:none} html{scroll-behavior:auto} }
+
+.modal{position:fixed; inset:0; background:rgba(20,24,26,.55); display:none; align-items:flex-start; justify-content:center; padding:20px; overflow:auto; z-index:30}
+.modal.open{display:flex}
+.sheet{background:#fff; border-radius:14px; max-width:520px; width:100%; padding:22px; margin-top:4vh}
+.sheet .close{float:right; background:none; border:0; font-size:26px; line-height:1; cursor:pointer; color:var(--muted); padding:2px 6px}
+.sheet .close:hover,.sheet .close:focus-visible{color:var(--ink)}
+.sheet h3{font-size:22px; margin-bottom:2px; padding-right:30px}
+.sheet .price{color:var(--terra-d); font-weight:700; font-size:20px; margin:4px 0 12px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px}
+.chip{border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; font:inherit; font-size:14px; cursor:pointer}
+.chip.sel{background:var(--teal); border-color:var(--teal); color:#fff}
+.chip:focus-visible{outline:2px solid var(--teal-d); outline-offset:2px}
+.lbl{font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px}
+.qty{display:flex; align-items:center; gap:12px; margin:6px 0 16px}
+.qty button{width:36px; height:36px; border-radius:8px; border:1.5px solid var(--line); background:#fff; font-size:20px; cursor:pointer}
+.qty button:hover{border-color:var(--teal)}
+.qty b{min-width:28px; text-align:center; font-size:18px}
+.wa{display:flex; align-items:center; justify-content:center; gap:10px; width:100%; background:#25a044; color:#fff; border:0; border-radius:10px; padding:13px; font:inherit; font-weight:700; font-size:17px; cursor:pointer; text-decoration:none}
+.wa:hover{background:#218f3d}
+.wa.ghost{background:#fff; color:#25a044; border:1.5px solid #25a044; margin-top:8px}
+.wa.ghost:hover{background:#f2faf5}
+.hint{color:var(--muted); font-size:13px; margin-top:10px}
+
+.steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px}
+.step{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px}
+.step .n{width:30px; height:30px; border-radius:50%; background:var(--terra); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; margin-bottom:10px}
+.step b{display:block; margin-bottom:4px}
+
+.paybox{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; max-width:560px}
+.cardline{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:10px 0}
+.cardnum{font-family:"Courier New", monospace; font-size:20px; font-weight:700; background:var(--soft); border:1px dashed var(--teal); padding:10px 14px; border-radius:8px; letter-spacing:1px}
+.copy{border:1.5px solid var(--teal); color:var(--teal-d); background:#fff; border-radius:8px; padding:8px 12px; font:inherit; font-weight:700; cursor:pointer}
+.copy:hover{background:var(--soft)}
+.copied{color:#1c7d33; font-weight:700; font-size:14px}
+.note{background:#fff7ec; border:1px solid #f0d9b8; border-radius:10px; padding:12px 14px; margin-top:14px; font-size:14px}
+.note b{color:#8a5a1c}
+
+footer{border-top:1px solid var(--line); color:var(--muted); padding:22px 0 30px; font-size:14px}
+.toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; padding:10px 18px; border-radius:10px; opacity:0; transition:.3s; z-index:50; pointer-events:none}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+#order-preview{position:absolute; left:-9999px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8 4 4h16l-2 4-6 2-6-2Z" fill="#f4b942"/><path d="M6 8v12h12V8l-6 2-6-2Z" fill="#fff" opacity=".9"/></svg>
+      <span id="storename"></span>
+    </div>
+    <nav>
+      <a href="#catalog">Каталог</a>
+      <a href="#how">Как заказать</a>
+      <a href="#pay">Оплата</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Одежда из Узбекистана с доставкой по Душанбе</h1>
+    <p>Носки, шарфы, майки и другое — в наличии. Выберите товар, нажмите «Заказать» — заявка уйдёт нам в WhatsApp, оплатите переводом на карту при подтверждении.</p>
+    <div class="marks">
+      <b>Оплата на карту</b><b>Доставка по городу</b><b>Новые партии каждую неделю</b>
+    </div>
+  </div>
+</div>
+
+<section id="catalog">
+  <div class="wrap">
+    <h2>Каталог</h2>
+    <p class="sub">Нажмите на товар — выберите размер и количество, и бот соберёт сообщение для WhatsApp.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="how" style="background:#efece4">
+  <div class="wrap">
+    <h2>Как заказать</h2>
+    <div class="steps" style="margin-top:16px">
+      <div class="step"><div class="n">1</div><b>Выберите товар</b>В каталоге нажмите на карточку, укажите размер, цвет и количество.</div>
+      <div class="step"><div class="n">2</div><b>Отправьте заявку</b>Кнопка откроет WhatsApp с готовым сообщением — вам останется только отправить.</div>
+      <div class="step"><div class="n">3</div><b>Оплатите на карту</b>Мы подтвердим заказ, вы переводите деньги на карту. Карта указана в разделе «Оплата».</div>
+      <div class="step"><div class="n">4</div><b>Получите заказ</b>После оплаты привозим по Душанбе или отправляем на автобусную доставку по Таджикистану.</div>
+    </div>
+  </div>
+</section>
+
+<section id="pay">
+  <div class="wrap">
+    <h2>Оплата на карту</h2>
+    <p class="sub">Переведите сумму заказа на эту карту в приложении банка, затем отправьте нам сообщение в WhatsApp.</p>
+    <div class="paybox">
+      <div class="lbl">Карта банка</div>
+      <div class="cardline">
+        <span class="cardnum" id="cardnum"></span>
+        <button class="copy" id="copycard" type="button">Скопировать</button>
+        <span class="copied" id="copiedmsg" hidden>Скопировано!</span>
+      </div>
+      <p style="font-size:14px; color:var(--muted)">Получатель: <b id="cardowner"></b></p>
+      <div class="note">
+        <b>Важно:</b> после перевода напишите сумму и время перевода в WhatsApp. Мы проверяем поступление денег на карту, а не по скриншоту — так защищены и вы, и мы.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b id="ftname"></b> — одежда из Узбекистана. Доставка по Душанбе и Таджикистану.
+    <div style="margin-top:6px">Пишите в WhatsApp: <b id="ftphone"></b></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-name">
+  <div class="sheet">
+    <button class="close" id="mclose" type="button" aria-label="Закрыть">&times;</button>
+    <h3 id="m-name"></h3>
+    <div class="price" id="m-price"></div>
+    <div class="lbl">Размер</div>
+    <div class="chips" id="m-sizes"></div>
+    <div class="lbl">Цвет</div>
+    <div class="chips" id="m-colors"></div>
+    <div class="lbl">Количество</div>
+    <div class="qty">
+      <button id="minus" type="button" aria-label="Меньше">&minus;</button>
+      <b id="qtyv">1</b>
+      <button id="plus" type="button" aria-label="Больше">+</button>
+    </div>
+    <a class="wa" id="orderbtn" href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5 13.6c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a10 10 0 0 1-4-2.7c-1-1.2-1.7-2.6-1.7-3.6 0-.7.3-1.3.7-1.7.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3-.1.5.5 1 1.5 1.9 2.5 2.4.2.1.4.1.5 0l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.3.1.4.3.4.5 0 .1 0 .4-.1.7Z"/></svg>
+      Заказать в WhatsApp
+    </a>
+    <a class="wa ghost" id="copymsg" href="#">Скопировать текст заказа</a>
+    <div class="hint" id="order-fallback" hidden>Не открылся WhatsApp? Нажмите «Скопировать текст заказа», откройте чат с нами и вставьте сообщение.</div>
+    <div class="hint" id="m-total"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<pre id="order-preview" aria-hidden="true"></pre>
+
+<script>
+// ====== НАСТРОЙКИ МАГАЗИНА: впишите сюда свои данные ======
+const CONFIG = {
+  name: "online_shop",        // имя магазина
+  whatsapp: "992XXXXXXXXX",         // номер WhatsApp: 992 + номер без плюса и пробелов
+  card: "9762 0001 8490 3887",      // номер карты дяди
+  bank: "Душанбе Сити  ",                     // название банка карты
+  owner: "Maqsatullo Anushi",     // имя получателя на карте
+};
+// ====== ТОВАРЫ: впишите реальные названия и цены в сомони ======
+// Это примеры для запуска — замените на настоящий список дяди.
+const PRODUCTS = [
+  {name:"Носки мужские", price:10, sizes:["39-41","42-44"], colors:["чёрный","серый","белый"], icon:"socks",   bg:"#e8f0ee"},
+  {name:"Носки детские", price:8,  sizes:["23-26","27-30"], colors:["разноцветные"],           icon:"socks",   bg:"#f4e9e3"},
+  {name:"Шарф тёплый",   price:35, sizes:["один размер"],    colors:["серый","тёмно-синий","бордовый"], icon:"scarf", bg:"#e9ecf4"},
+  {name:"Майка",         price:25, sizes:["M","L","XL"],     colors:["белый","чёрный"],           icon:"shirt",   bg:"#eef4ea"},
+  {name:"Футболка",      price:45, sizes:["S","M","L","XL"], colors:["белый","чёрный","оливковый"], icon:"shirt", bg:"#f6f0e4"},
+  {name:"Шапка зимняя",  price:40, sizes:["один размер"],    colors:["тёмно-синий","серый","чёрный"], icon:"hat",  bg:"#eceaf3"},
+];
+const ICONS = {
+  socks:  '<svg viewBox="0 0 64 64" fill="none"><path d="M26 8h12v20l6 8a9 9 0 0 1-9 13l-12-9 3-8V8Z" fill="#0e6b5b" opacity=".85"/><path d="M26 8h12v6H26z" fill="#d9663f"/><path d="M40 28l6 8a9 9 0 0 1-9 13l-5-4" stroke="#0a5044" stroke-width="2"/></svg>',
+  scarf:  '<svg viewBox="0 0 64 64" fill="none"><path d="M20 6h10v34h-10zM34 6h10v34H34z" fill="#0e6b5b"/><path d="M20 40h24v6l-6 8-6-6-6 6-6-8v-6Z" fill="#d9663f"/><path d="M24 14h2M26 20h2M24 26h2M38 14h2M40 20h2M38 26h2" stroke="#fff" stroke-width="2"/></svg>',
+  shirt:  '<svg viewBox="0 0 64 64" fill="none"><path d="M24 10l8 4 8-4 10 8-6 6v28H20V24l-6-6 10-8Z" fill="#0e6b5b" opacity=".88"/><path d="M32 14l-8-4M32 14l8-4" stroke="#d9663f" stroke-width="3"/></svg>',
+  hat:    '<svg viewBox="0 0 64 64" fill="none"><path d="M16 34a16 16 0 0 1 32 0v10H16V34Z" fill="#0e6b5b" opacity=".85"/><rect x="14" y="42" width="36" height="8" rx="4" fill="#d9663f"/><circle cx="32" cy="14" r="5" fill="#d9663f"/></svg>',
+};
+// ====== дальше код менять не нужно ======
+const fmt = n => n + " сом";
+
+function renderGrid(){
+  const grid = document.getElementById("grid");
+  PRODUCTS.forEach((p, i) => {
+    const btn = document.createElement("button");
+    btn.className = "pcard reveal";
+    btn.type = "button";
+    btn.dataset.i = i;
+    const ph = document.createElement("div");
+    ph.className = "ph"; ph.style.background = p.bg;
+    ph.innerHTML = ICONS[p.icon] || ICONS.shirt;
+    const body = document.createElement("div");
+    body.className = "body";
+    const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = p.name;
+    const pr = document.createElement("div"); pr.className = "pr"; pr.textContent = fmt(p.price);
+    const sz = document.createElement("div"); sz.className = "sz"; sz.textContent = "Размеры: " + p.sizes.join(", ");
+    const buy = document.createElement("span"); buy.className = "buy"; buy.textContent = "Заказать";
+    body.append(nm, pr, sz, buy);
+    btn.append(ph, body);
+    btn.addEventListener("click", () => openModal(i));
+    grid.append(btn);
+  });
+}
+
+const state = {i:0, size:"", color:"", qty:1};
+function openModal(i){
+  const p = PRODUCTS[i];
+  state.i = i; state.size = p.sizes[0]; state.color = p.colors[0]; state.qty = 1;
+  document.getElementById("m-name").textContent = p.name;
+  document.getElementById("m-price").textContent = fmt(p.price);
+  fillChips("m-sizes", p.sizes, v => {state.size = v; refreshTotal();});
+  fillChips("m-colors", p.colors, v => {state.color = v; refreshTotal();});
+  document.getElementById("qtyv").textContent = state.qty;
+  refreshTotal();
+  document.getElementById("modal").classList.add("open");
+  document.querySelector("#m-name").focus();
+}
+function fillChips(id, arr, onpick){
+  const box = document.getElementById(id); box.innerHTML = "";
+  arr.forEach(v => {
+    const c = document.createElement("button");
+    c.type = "button"; c.className = "chip" + (v === arr[0] ? " sel" : "");
+    c.textContent = v;
+    c.addEventListener("click", () => {
+      box.querySelectorAll(".chip").forEach(x => x.classList.remove("sel"));
+      c.classList.add("sel"); onpick(v);
+    });
+    box.append(c);
+  });
+}
+function refreshTotal(){
+  const p = PRODUCTS[state.i];
+  document.getElementById("m-total").textContent =
+    "Итого: " + fmt(p.price * state.qty) + (state.qty > 1 ? " (" + p.price + " × " + state.qty + ")" : "");
+}
+document.getElementById("minus").addEventListener("click", () => { if(state.qty > 1){ state.qty--; document.getElementById("qtyv").textContent = state.qty; refreshTotal(); }});
+document.getElementById("plus").addEventListener("click", () => { if(state.qty < 20){ state.qty++; document.getElementById("qtyv").textContent = state.qty; refreshTotal(); }});
+document.getElementById("mclose").addEventListener("click", () => document.getElementById("modal").classList.remove("open"));
+document.getElementById("modal").addEventListener("click", e => { if(e.target.id === "modal") document.getElementById("modal").classList.remove("open"); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") document.getElementById("modal").classList.remove("open"); });
+
+function orderMessage(){
+  const p = PRODUCTS[state.i];
+  return "Здравствуйте! Хочу заказать: " + p.name + ", размер " + state.size +
+    ", цвет " + state.color + ", " + state.qty + " шт. Итого: " + fmt(p.price * state.qty) +
+    ". Оплата переводом на карту. Напишите, пожалуйста, как оформить доставку.";
+}
+function openWhatsApp(url){
+  // надёжное открытие ссылки: сначала якорь, потом резерв через location
+  try{
+    const a = document.createElement("a");
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+  }catch(err){
+    try{ window.location.href = url; }catch(e2){}
+  }
+}
+document.getElementById("orderbtn").addEventListener("click", e => {
+  e.preventDefault();
+  const msg = orderMessage();
+  document.getElementById("order-preview").textContent = msg;
+  const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+  openWhatsApp(url);
+  // показываем запасной вариант: скопировать и отправить самому
+  document.getElementById("order-fallback").hidden = false;
+});
+document.getElementById("copymsg").addEventListener("click", e => {
+  e.preventDefault();
+  const msg = document.getElementById("order-preview").textContent;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).then(()=>toast("Текст скопирован — вставьте его в чат"), ()=>toast("Скопируйте текст вручную"));
+  } else { toast("Скопируйте текст вручную"); }
+});
+
+function copyCard(){
+  const num = CONFIG.card.replace(/\s/g, "");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(num).then(showCopied, showCopied);
+  } else { showCopied(); }
+}
+function showCopied(){
+  const m = document.getElementById("copiedmsg");
+  m.hidden = false; setTimeout(() => m.hidden = true, 2000);
+  toast("Номер карты скопирован");
+}
+document.getElementById("copycard").addEventListener("click", copyCard);
+
+let toastTimer;
+function toast(text){
+  const t = document.getElementById("toast");
+  t.textContent = text; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+// применения настроек на страницу
+document.getElementById("storename").textContent = CONFIG.name;
+document.getElementById("ftname").textContent = CONFIG.name;
+document.getElementById("cardnum").textContent = CONFIG.card;
+document.getElementById("cardowner").textContent = CONFIG.owner + " · " + CONFIG.bank;
+const ph = "+(" + CONFIG.whatsapp.slice(0,3) + ") " + CONFIG.whatsapp.slice(3);
+document.getElementById("ftphone").textContent = ph;
+document.title = CONFIG.name + " — одежда из Узбекистана, " + "Душанбе";
+
+renderGrid();
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }});
+}, {threshold: .15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
